@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crimson Sail</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f4e6c8;
+    font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  canvas#film{display:block;max-width:100vw;max-height:100vh}
+  #ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;background:radial-gradient(ellipse at 50% 60%,rgba(60,30,14,.55),rgba(0,0,0,.94) 70%);
+    transition:opacity .9s ease;z-index:2}
+  #ui.hidden{opacity:0;pointer-events:none}
+  h1{margin:0;font-weight:400;font-size:clamp(34px,6vw,82px);letter-spacing:.42em;padding-left:.42em;
+    text-shadow:0 0 40px rgba(255,170,80,.35)}
+  p{margin:14px 0 0;font-size:clamp(12px,1.4vw,17px);letter-spacing:.28em;opacity:.72;text-transform:uppercase}
+  button{margin-top:44px;font:inherit;font-size:16px;letter-spacing:.34em;text-transform:uppercase;color:#f4e6c8;
+    background:transparent;border:1px solid rgba(244,230,200,.55);padding:15px 38px 15px 42px;cursor:pointer;
+    transition:background .25s,color .25s}
+  button:hover:not(:disabled){background:#f4e6c8;color:#1b0d05}
+  button:disabled{opacity:.35;cursor:default}
+  #bar{width:min(380px,70vw);height:2px;background:rgba(244,230,200,.18);margin-top:34px}
+  #fill{height:100%;width:0;background:#e8b866;transition:width .25s}
+  #status{margin-top:12px;font-size:12px;letter-spacing:.2em;opacity:.6;min-height:16px;text-transform:uppercase}
+  #hint{font-size:11px;margin-top:26px;opacity:.45}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="film"></canvas></div>
+<div id="ui">
+  <h1>CRIMSON SAIL</h1>
+  <p>a procedural short film &middot; sound on</p>
+  <button id="play" disabled>Play</button>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="status">preparing</div>
+  <p id="hint">space pause &middot; r restart &middot; f fullscreen</p>
+</div>
+<script type="module">
+const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+const url = src => URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+const coreUrl = url(dec('__THREE_CORE__'));
+const THREE = await import(url(dec('__THREE_MODULE__').replaceAll("'./three.core.js'", `'${coreUrl}'`)));
+/*__APP__*/
+</script>
+</body>
+</html>
