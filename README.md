@@ -21,7 +21,7 @@ Every frame is rendered programmatically in headless Chrome and piped into `ffmp
 
 ## How It Was Made
 
-Written by **Claude Sonnet 5.5** in Claude Code, with human direction and feedback.
+Written by **Claude Sonnet** in Claude Code, with human direction and feedback.
 
 - A first version in about 40 minutes.
 - Then about 30 minutes of fixes and visual upgrades, with four parallel sub-agents.
@@ -37,7 +37,7 @@ The final export takes about 5 minutes on an RTX 4070.
 | Output | 0.72 M | $7.22 |
 | Cache writes | 1.32 M | $4.44 |
 | Uncached input | under 1 K | under $0.01 |
-| **Total (Claude Sonnet 5.5)** | **121.8 M** | **$23.63** |
+| **Total (Claude Sonnet)** | **121.8 M** | **$23.63** |
 
 Token counts from the session logs (sub-agents included) at API list prices: $2 input and $10 output per million tokens, $2.50 / $4 for 5-minute / 1-hour cache writes, $0.10 for cache reads. It is the pay-as-you-go equivalent. Rendering was done locally.
 
